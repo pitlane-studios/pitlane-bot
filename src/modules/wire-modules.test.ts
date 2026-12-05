@@ -23,6 +23,7 @@ import { isFromGuild, wireModules } from "./wire-modules.js";
 const OTHER_GUILD_ID = "200000000000000002";
 
 function guildInstance(id: string): Guild {
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-class-instance-assignment -- isFromGuild checks `instanceof Guild`, whose constructor discord.js keeps private.
   return Object.assign(Object.create(Guild.prototype) as object, {
     id,
   }) as Guild;
